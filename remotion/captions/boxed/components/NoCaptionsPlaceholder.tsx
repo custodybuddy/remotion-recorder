@@ -44,7 +44,7 @@ export const NoCaptionsPlaceholder: React.FC<{
     <AbsoluteFill style={style}>
       <div>
         No captions generated for this scene.
-        <br /> Run <code style={monospaceStyle}>bun sub.ts</code> to generate
+        <br /> Run <code style={monospaceStyle}>npm run sub</code> to generate
         captions.
       </div>
     </AbsoluteFill>

@@ -1,6 +1,7 @@
 import { parseMedia } from "@remotion/media-parser";
 import { getImageDimensions } from "@remotion/media-utils";
 import type { BRoll, BRollWithDimensions } from "../../config/scenes";
+import { getRecorderAssetUrl } from "../helpers/get-recorder-asset-url";
 
 const imageFileExtensions = [
   "jpg",
@@ -34,7 +35,7 @@ export const getBRollDimensions = async (
     videoFileExtensions.some((ext) => bRoll.source.toLowerCase().endsWith(ext))
   ) {
     const metadata = await parseMedia({
-      src: bRoll.source,
+      src: getRecorderAssetUrl(bRoll.source),
       fields: { dimensions: true },
       acknowledgeRemotionLicense: true,
     });

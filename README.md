@@ -31,6 +31,8 @@ npm install
 npm run dev
 ```
 
+This project is set up to run with Node.js on macOS Catalina. `bun` is not required.
+
 **Render video**
 
 ```console
@@ -41,4 +43,10 @@ npx remotion render
 
 ```console
 npx remotion upgrade
+```
+
+**Generate captions**
+
+```console
+npm run sub
 ```

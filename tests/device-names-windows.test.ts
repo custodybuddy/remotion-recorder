@@ -1,4 +1,5 @@
-import { expect, test } from "bun:test";
+import assert from "node:assert/strict";
+import test from "node:test";
 import { formatDeviceLabel } from "../src/helpers/format-device-label";
 
 const logiStreamCamDefault =
@@ -44,89 +45,97 @@ const realtekDigitalOutput = "Realtek Digital Output (Realtek(R) Audio)";
 const speakersRodeNtUsb = "Speakers (6- RODE NT-USB) (19f7:0003)";
 
 test("Test for logiStreamCamDefault", () => {
-  expect(formatDeviceLabel(logiStreamCamDefault)).toEqual("Logitech StreamCam");
+  assert.equal(formatDeviceLabel(logiStreamCamDefault), "Logitech StreamCam");
 });
 
 test("Test for logiStreamCamCommunicationMic", () => {
-  expect(formatDeviceLabel(logiStreamCamCommunicationMic)).toEqual(
+  assert.equal(
+    formatDeviceLabel(logiStreamCamCommunicationMic),
     "Logitech StreamCam",
   );
 });
 
 test("Test for HDMI Microphone", () => {
-  expect(formatDeviceLabel(hdmiMicrophone)).toEqual("Cam Link 4K");
+  assert.equal(formatDeviceLabel(hdmiMicrophone), "Cam Link 4K");
 });
 
 test("Test for Line Microphone", () => {
-  expect(formatDeviceLabel(elgatoSoundCapture)).toEqual("Elgato Sound Capture");
+  assert.equal(formatDeviceLabel(elgatoSoundCapture), "Elgato Sound Capture");
 });
 
 test("Test for Game Capture HD60 X Microphone", () => {
-  expect(formatDeviceLabel(gameCaptureMicrophone)).toEqual(
+  assert.equal(
+    formatDeviceLabel(gameCaptureMicrophone),
     "Game Capture HD60 X",
   );
 });
 
 test("Test for RODE NT-USB Microphone", () => {
-  expect(formatDeviceLabel(rodeNtUsbMicrophone)).toEqual("RODE NT-USB");
+  assert.equal(formatDeviceLabel(rodeNtUsbMicrophone), "RODE NT-USB");
 });
 
 test("Test for Logitech StreamCam Microphone", () => {
-  expect(formatDeviceLabel(logitechStreamCamMicrophone)).toEqual(
+  assert.equal(
+    formatDeviceLabel(logitechStreamCamMicrophone),
     "Logitech StreamCam",
   );
 });
 
 test("Test for Logitech StreamCam Video", () => {
-  expect(formatDeviceLabel(logitechStreamCamVideo)).toEqual(
+  assert.equal(
+    formatDeviceLabel(logitechStreamCamVideo),
     "Logitech StreamCam",
   );
 });
 
 test("Test for Game Capture HD60 X Video", () => {
-  expect(formatDeviceLabel(gameCaptureHD60XVideo)).toEqual(
+  assert.equal(
+    formatDeviceLabel(gameCaptureHD60XVideo),
     "Game Capture HD60 X",
   );
 });
 
 test("Test for Cam Link 4K Video", () => {
-  expect(formatDeviceLabel(camLink4KVideo)).toEqual("Cam Link 4K");
+  assert.equal(formatDeviceLabel(camLink4KVideo), "Cam Link 4K");
 });
 
 test("Test for Logi Capture Video", () => {
-  expect(formatDeviceLabel(logiCaptureVideo)).toEqual("Logi Capture");
+  assert.equal(formatDeviceLabel(logiCaptureVideo), "Logi Capture");
 });
 
 test("Test for LUMIX Webcam Video", () => {
-  expect(formatDeviceLabel(lumixWebcamVideo)).toEqual("LUMIX Webcam Software");
+  assert.equal(formatDeviceLabel(lumixWebcamVideo), "LUMIX Webcam Software");
 });
 
 test("Test for OBS Virtual Camera Video", () => {
-  expect(formatDeviceLabel(obsVirtualCameraVideo)).toEqual(
+  assert.equal(
+    formatDeviceLabel(obsVirtualCameraVideo),
     "OBS Virtual Camera",
   );
 });
 
 test("Test for Elgato Screen Link Video", () => {
-  expect(formatDeviceLabel(elgatoScreenLinkVideo)).toEqual(
+  assert.equal(
+    formatDeviceLabel(elgatoScreenLinkVideo),
     "Elgato Screen Link",
   );
 });
 
 test("Test for Default Audio Output", () => {
-  expect(formatDeviceLabel(p27q20Default)).toEqual(
+  assert.equal(
+    formatDeviceLabel(p27q20Default),
     "AMD High Definition Audio Device",
   );
 });
 
 test("Test for Communications Speakers", () => {
-  expect(formatDeviceLabel(communicationsSpeakers)).toEqual("RODE NT-USB");
+  assert.equal(formatDeviceLabel(communicationsSpeakers), "RODE NT-USB");
 });
 
 test("Test for Realtek Digital Output", () => {
-  expect(formatDeviceLabel(realtekDigitalOutput)).toEqual("Realtek(R) Audio");
+  assert.equal(formatDeviceLabel(realtekDigitalOutput), "Realtek(R) Audio");
 });
 
 test("Test for Speakers RODE NT-USB", () => {
-  expect(formatDeviceLabel(speakersRodeNtUsb)).toEqual("RODE NT-USB");
+  assert.equal(formatDeviceLabel(speakersRodeNtUsb), "RODE NT-USB");
 });

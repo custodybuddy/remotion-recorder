@@ -1,5 +1,6 @@
 import { Caption } from "@remotion/captions";
 import { StaticFile } from "@remotion/studio";
+import { getRecorderAssetUrl } from "../helpers/get-recorder-asset-url";
 
 export const fetchCaptions = async (
   file: StaticFile | null,
@@ -9,7 +10,7 @@ export const fetchCaptions = async (
   }
 
   try {
-    const res = await fetch(file.src);
+    const res = await fetch(getRecorderAssetUrl(file.src));
     const data = await res.json();
     if (data.systeminfo) {
       throw new Error(

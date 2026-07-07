@@ -1,17 +1,23 @@
-import { $ } from "bun";
-import { renameSync, unlinkSync } from "fs";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+import { readdirSync, renameSync, unlinkSync } from "fs";
+
+const execFileAsync = promisify(execFile);
 
 const folder = "lasvegas";
 
-const ls = (await $`ls public/${folder}`).stdout.toString("utf-8");
-const files = ls.split("\n");
+const files = readdirSync(`public/${folder}`);
 
 for (const file of files) {
   if (
     file.toLowerCase().endsWith(".mov") ||
     file.toLowerCase().endsWith(".mp4")
   ) {
-    await $`ffmpeg -i public/${folder}/${file} public/${folder}/_${file}.mp4`;
+    await execFileAsync("ffmpeg", [
+      "-i",
+      `public/${folder}/${file}`,
+      `public/${folder}/_${file}.mp4`,
+    ]);
     unlinkSync(`public/${folder}/${file}`);
     renameSync(
       `public/${folder}/_${file}.mp4`,

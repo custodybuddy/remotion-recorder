@@ -1,26 +1,79 @@
-import { $ } from "bun";
-import { cpSync, existsSync, rmdirSync, rmSync } from "node:fs";
+import { execFile } from "node:child_process";
+import { cpSync, existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { promisify } from "node:util";
+
+const execFileAsync = promisify(execFile);
+
+const runCommand = async (
+  command: string,
+  args: string[],
+  options?: {
+    cwd?: string;
+    env?: NodeJS.ProcessEnv;
+  },
+) => {
+  try {
+    const result = await execFileAsync(command, args, {
+      cwd: options?.cwd,
+      env: options?.env,
+    });
+
+    return {
+      code: 0,
+      stdout: result.stdout,
+      stderr: result.stderr,
+    };
+  } catch (error) {
+    const typedError = error as {
+      code?: number;
+      stdout?: string;
+      stderr?: string;
+    };
+
+    return {
+      code: typedError.code ?? 1,
+      stdout: typedError.stdout ?? "",
+      stderr: typedError.stderr ?? "",
+    };
+  }
+};
 
 const tmp = path.join(tmpdir(), "recorder");
 
-if ((await $`git status --porcelain`.quiet()).exitCode !== 0) {
+const gitStatus = await runCommand("git", ["status", "--porcelain"]);
+
+if (gitStatus.code !== 0) {
+  console.error(gitStatus.stderr);
+  process.exit(gitStatus.code);
+}
+
+if (gitStatus.stdout.trim().length > 0) {
   console.error(
     "Your Git status is dirty. Please commit or stash your changes before running this script.",
   );
   process.exit(1);
 }
 
-await $`git clone https://github.com/remotion-dev/recorder.git ${tmp} --depth=1`.env(
+const cloneResult = await runCommand(
+  "git",
+  ["clone", "https://github.com/remotion-dev/recorder.git", tmp, "--depth=1"],
   {
-    GIT_LFS_SKIP_SMUDGE: "1",
+    env: {
+      ...process.env,
+      GIT_LFS_SKIP_SMUDGE: "1",
+    },
   },
 );
 
+if (cloneResult.code !== 0) {
+  console.error(cloneResult.stderr);
+  process.exit(cloneResult.code);
+}
+
 const getFilesInGit = async (folder: string) => {
-  return (await $`git ls-files`.quiet().cwd(folder)).stdout
-    .toString("utf-8")
+  return (await runCommand("git", ["ls-files"], { cwd: folder })).stdout
     .split("\n")
     .filter(Boolean)
     .filter((file) => {
@@ -83,9 +136,11 @@ for (const file of filesNotInUpstream) {
   }
 }
 
-rmdirSync(tmp, { recursive: true });
+rmSync(tmp, { recursive: true, force: true });
 
-await $`git status`;
+const statusResult = await runCommand("git", ["status"]);
+process.stdout.write(statusResult.stdout);
+process.stderr.write(statusResult.stderr);
 
 console.log(
   "Pulled files from the current main branch of the Recorder (except public, config and Root.tsx)",

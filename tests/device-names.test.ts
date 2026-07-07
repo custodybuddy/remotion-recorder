@@ -1,42 +1,49 @@
-import { expect, test } from "bun:test";
+import assert from "node:assert/strict";
+import test from "node:test";
 import { formatDeviceLabel } from "../src/helpers/format-device-label";
 
 test("remove usb identifier ", () => {
-  expect(formatDeviceLabel("FaceTime HD Camera (1C1C:B782)")).toEqual(
+  assert.equal(
+    formatDeviceLabel("FaceTime HD Camera (1C1C:B782)"),
     "FaceTime HD Camera",
   );
 });
 
 test("remove Speaker tag ", () => {
-  expect(formatDeviceLabel("6- RODE NT-USB (19f7:0003)")).toEqual(
+  assert.equal(
+    formatDeviceLabel("6- RODE NT-USB (19f7:0003)"),
     "RODE NT-USB",
   );
 });
 
 test("remove (Built-in) ", () => {
-  expect(
+  assert.equal(
     formatDeviceLabel("Default - MacBook Pro Microphone (Built-in)"),
-  ).toEqual("Default - MacBook Pro Microphone");
+    "Default - MacBook Pro Microphone",
+  );
 });
 
 test("remove (Virtual) ", () => {
-  expect(formatDeviceLabel("Microsoft Teams Audio Device (Virtual)")).toEqual(
+  assert.equal(
+    formatDeviceLabel("Microsoft Teams Audio Device (Virtual)"),
     "Microsoft Teams Audio Device",
   );
 });
 
 test("Simple label should stay unaffected ", () => {
-  expect(formatDeviceLabel("LUMIX Webcam Software")).toEqual(
+  assert.equal(
+    formatDeviceLabel("LUMIX Webcam Software"),
     "LUMIX Webcam Software",
   );
 });
 
 test("Linkbuds S test ", () => {
-  expect(formatDeviceLabel("LinkBuds S (Bluetooth)")).toEqual("LinkBuds S");
+  assert.equal(formatDeviceLabel("LinkBuds S (Bluetooth)"), "LinkBuds S");
 });
 
 test("OBS Virtual Camera test", () => {
-  expect(formatDeviceLabel("OBS Virtual Camera (m-de:vice)")).toEqual(
+  assert.equal(
+    formatDeviceLabel("OBS Virtual Camera (m-de:vice)"),
     "OBS Virtual Camera",
   );
 });

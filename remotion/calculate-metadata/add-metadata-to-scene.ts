@@ -7,6 +7,7 @@ import {
   SelectableScene,
 } from "../../config/scenes";
 import { calculateSrt } from "../captions/srt/helpers/calculate-srt";
+import { getRecorderAssetUrl } from "../helpers/get-recorder-asset-url";
 import { getBRollDimensions } from "../layout/get-broll-dimensions";
 import { getVideoSceneLayout } from "../layout/get-layout";
 import { PLACEHOLDER_DURATION_IN_FRAMES } from "./empty-place-holder";
@@ -50,7 +51,7 @@ export const addMetadataToScene = async ({
   }
 
   const webcamMetadata = await parseMedia({
-    src: cameras.webcam.src,
+    src: getRecorderAssetUrl(cameras.webcam.src),
     fields: {
       durationInSeconds: true,
       dimensions: true,
@@ -67,7 +68,7 @@ export const addMetadataToScene = async ({
 
   const displayMetadata = cameras.display
     ? await parseMedia({
-        src: cameras.display.src,
+        src: getRecorderAssetUrl(cameras.display.src),
         fields: { dimensions: true, durationInSeconds: true },
         acknowledgeRemotionLicense: true,
       })

@@ -1,7 +1,8 @@
 // eslint-disable-next-line @typescript-eslint/triple-slash-reference
 
 import { Caption } from "@remotion/captions";
-import { expect, test } from "bun:test";
+import assert from "node:assert/strict";
+import test from "node:test";
 import { fixBackticks } from "../remotion/captions/processing/fix-backticks";
 
 const example: Caption[] = [
@@ -44,7 +45,7 @@ const example: Caption[] = [
 
 test("join captions correctly", () => {
   const captions = fixBackticks(example);
-  expect(captions).toEqual([
+  assert.deepEqual(captions, [
     {
       endMs: 5.94,
       text: " `bun`",

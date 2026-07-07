@@ -1,7 +1,8 @@
 // eslint-disable-next-line @typescript-eslint/triple-slash-reference
 
 import { Caption } from "@remotion/captions";
-import { expect, test } from "bun:test";
+import assert from "node:assert/strict";
+import test from "node:test";
 import { splitCaptionIntoMonospaceSegments } from "../remotion/captions/processing/split-caption-into-monospace-segments";
 
 test("Should split up into monospace words", () => {
@@ -13,7 +14,7 @@ test("Should split up into monospace words", () => {
     timestampMs: 0,
   };
 
-  expect(splitCaptionIntoMonospaceSegments(caption)).toEqual([
+  assert.deepEqual(splitCaptionIntoMonospaceSegments(caption), [
     {
       text: "This is a ",
       startMs: 0,

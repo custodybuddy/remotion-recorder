@@ -1,4 +1,4 @@
-import react from "@vitejs/plugin-react-swc";
+import react from "@vitejs/plugin-react";
 import connect from "connect";
 import { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
@@ -15,6 +15,7 @@ import {
 import { createProject } from "./create-project";
 import { indexHtmlDev } from "./index-html";
 import { getProjectFolder } from "./projects";
+import { servePublicFile } from "./serve-public-file";
 import {
   handleCancelTranscription,
   handleTranscribeVideo,
@@ -45,6 +46,14 @@ export const startServer = async () => {
 
   app.use((req, res, next) => {
     vite.middlewares.handle(req, res, next);
+  });
+
+  app.use((req, res, next) => {
+    if (servePublicFile({ req, res, publicDir })) {
+      return;
+    }
+
+    next();
   });
 
   app.use(GET_FOLDERS, (req: IncomingMessage, res: ServerResponse) => {
